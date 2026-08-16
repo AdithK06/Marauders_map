@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="openstreetmap-cgimap 2.1.0 (908607 spike-06.openstreetmap.org)" copyright="OpenStreetMap and contributors" attribution="http://www.openstreetmap.org/copyright" license="http://opendatacommons.org/licenses/odbl/1-0/">
+ <node id="870688346" visible="true" version="3" changeset="84927280" timestamp="2020-05-09T06:53:33Z" user="Anju C" uid="11146158" lat="12.2429052" lon="75.2356673"/>
+ <node id="870688375" visible="true" version="3" changeset="84927280" timestamp="2020-05-09T06:53:33Z" user="Anju C" uid="11146158" lat="12.2444627" lon="75.2353002"/>
+ <node id="870688406" visible="true" version="3" changeset="184735662" timestamp="2026-06-28T10:19:21Z" user="Adiii06" uid="24258968" lat="12.2426238" lon="75.2328650"/>
+ <node id="870688432" visible="true" version="2" changeset="8448317" timestamp="2011-06-15T15:58:12Z" user="Ramzes" uid="275821" lat="12.2426580" lon="75.2346150"/>
+ <node id="870688484" visible="true" version="3" changeset="84927280" timestamp="2020-05-09T06:53:33Z" user="Anju C" uid="11146158" lat="12.2436950" lon="75.2330664"/>
+ <node id="870688503" visible="true" version="3" changeset="84927280" timestamp="2020-05-09T06:53:33Z" user="Anju C" uid="11146158" lat="12.2439742" lon="75.2354257"/>
+ <node id="870688519" visible="true" version="2" changeset="8448317" timestamp="2011-06-15T15:58:53Z" user="Ramzes" uid="275821" lat="12.2442090" lon="75.2343400"/>
+ <node id="870688537" visible="true" version="2" changeset="8448317" timestamp="2011-06-15T15:58:05Z" user="Ramzes" uid="275821" lat="12.2425980" lon="75.2340530"/>
+ <node id="870688548" visible="true" version="3" changeset="84927280" timestamp="2020-05-09T06:53:33Z" user="Anju C" uid="11146158" lat="12.2433670" lon="75.2355767"/>
+ <node id="870688578" visible="true" version="4" changeset="135464052" timestamp="2023-04-28T11:07:11Z" user="Dinsh" uid="10923610" lat="12.2425636" lon="75.2333354"/>
+ <node id="870688597" visible="true" version="3" changeset="84927280" timestamp="2020-05-09T06:53:33Z" user="Anju C" uid="11146158" lat="12.2444306" lon="75.2347029"/>
+ <node id="7500129456" visible="true" version="3" changeset="135414837" timestamp="2023-04-27T07:50:56Z" user="Dinsh" uid="10923610" lat="12.2440697" lon="75.2353591"/>
+ <node id="7500170879" visible="true" version="1" changeset="84927280" timestamp="2020-05-09T06:53:33Z" user="Anju C" uid="11146158" lat="12.2442597" lon="75.2354414"/>
+ <node id="7500170880" visible="true" version="1" changeset="84927280" timestamp="2020-05-09T06:53:33Z" user="Anju C" uid="11146158" lat="12.2445355" lon="75.2348697"/>
+ <node id="7500170881" visible="true" version="2" changeset="184735662" timestamp="2026-06-28T10:19:21Z" user="Adiii06" uid="24258968" lat="12.2433188" lon="75.2330070"/>
+ <node id="7500170882" visible="true" version="2" changeset="184735662" timestamp="2026-06-28T10:19:21Z" user="Adiii06" uid="24258968" lat="12.2425923" lon="75.2331163"/>
+ <node id="7500170883" visible="true" version="2" changeset="135464052" timestamp="2023-04-28T11:35:40Z" user="Dinsh" uid="10923610" lat="12.2425367" lon="75.2338217"/>
+ <node id="7500170884" visible="true" version="2" changeset="184735662" timestamp="2026-06-28T10:19:21Z" user="Adiii06" uid="24258968" lat="12.2434261" lon="75.2330556"/>
+ <node id="7500172485" visible="true" version="1" changeset="84927280" timestamp="2020-05-09T06:53:33Z" user="Anju C" uid="11146158" lat="12.2445235" lon="75.2350827"/>
+ <node id="8772814241" visible="true" version="1" changeset="105433347" timestamp="2021-05-27T14:51:22Z" user="Heisenberg_00" uid="13404427" lat="12.2430750" lon="75.2356356"/>
+ <node id="10852444275" visible="true" version="1" changeset="135464052" timestamp="2023-04-28T11:07:10Z" user="Dinsh" uid="10923610" lat="12.2428101" lon="75.2353236"/>
+ <node id="13971950364" visible="true" version="1" changeset="184735662" timestamp="2026-06-28T10:19:21Z" user="Adiii06" uid="24258968" lat="12.2435182" lon="75.2330330"/>
+ <node id="13971950365" visible="true" version="1" changeset="184735662" timestamp="2026-06-28T10:19:21Z" user="Adiii06" uid="24258968" lat="12.2433351" lon="75.2330453"/>
+ <way id="73452244" visible="true" version="8" changeset="184735662" timestamp="2026-06-28T10:19:21Z" user="Adiii06" uid="24258968">
+  <nd ref="870688519"/>
+  <nd ref="870688484"/>
+  <nd ref="13971950364"/>
+  <nd ref="7500170884"/>
+  <nd ref="13971950365"/>
+  <nd ref="7500170881"/>
+  <nd ref="870688406"/>
+  <nd ref="7500170882"/>
+  <nd ref="870688578"/>
+  <nd ref="7500170883"/>
+  <nd ref="870688537"/>
+  <nd ref="870688432"/>
+  <nd ref="10852444275"/>
+  <nd ref="870688346"/>
+  <nd ref="8772814241"/>
+ </way>
+ <way id="947792740" visible="true" version="1" changeset="105433347" timestamp="2021-05-27T14:51:22Z" user="Heisenberg_00" uid="13404427">
+  <nd ref="8772814241"/>
+  <nd ref="870688548"/>
+  <nd ref="870688503"/>
+  <nd ref="7500129456"/>
+  <nd ref="7500170879"/>
+  <nd ref="870688375"/>
+  <nd ref="7500172485"/>
+  <nd ref="7500170880"/>
+  <nd ref="870688597"/>
+  <nd ref="870688519"/>
+ </way>
+ <relation id="12764379" visible="true" version="3" changeset="184735662" timestamp="2026-06-28T10:19:21Z" user="Adiii06" uid="24258968">
+  <member type="way" ref="73452244" role="outer"/>
+  <member type="way" ref="947792740" role="outer"/>
+  <tag k="addr:city" v="Cheemeni"/>
+  <tag k="addr:postcode" v="671313"/>
+  <tag k="amenity" v="college"/>
+  <tag k="name" v="College of Engineering Trikaripur, Cheemeni"/>
+  <tag k="type" v="multipolygon"/>
+  <tag k="website" v="https://cetkr.ac.in"/>
+  <tag k="wikidata" v="Q14956987"/>
+  <tag k="wikipedia" v="en:College of Engineering Trikaripur"/>
+ </relation>
+</osm>

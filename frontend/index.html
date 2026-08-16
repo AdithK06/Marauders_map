@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Marauder's Map</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =====================================================
+     MAGIC INTRO SCREEN
+===================================================== -->
+
+<div id="magicIntro" class="magic-screen">
+
+    <img
+        src="assets/images/marauder-logo.png"
+        class="intro-logo"
+        alt="Marauder's Map"
+    >
+
+    <p class="intro-text">
+        I solemnly swear that I am up to no good.
+    </p>
+
+    <button id="openMap">
+        I SOLEMNLY SWEAR THAT I AM UPTO NO GOOD...
+    </button>
+
+</div>
+
+<div id="app">
+
+    <button
+        id="mischiefManaged"
+        class="mischief-button"
+    >
+        MISCHIEF MANAGED
+    </button>
+    <!-- =========================================
+         TOP HEADER
+    ========================================== -->
+
+    <header class="top-header">
+
+        <!-- Marauders -->
+        <section class="marauders">
+
+            <span>Messrs</span>
+
+            <strong>MOONY</strong>
+            <strong>WORMTAIL</strong>
+            <strong>PADFOOT</strong>
+            <strong>PRONGS</strong>
+
+            <small>are proud to present</small>
+
+        </section>
+
+
+        <!-- Oath -->
+        <section class="oath-ribbon">
+            <img
+                src="assets/images/oath-ribbon.png"
+                alt="I solemnly swear that I am up to no good"
+            >
+        </section>
+        <!-- Search -->
+        <section class="search">
+
+            <input
+                id="searchInput"
+                type="text"
+                placeholder="Search location..."
+            >
+
+            <button id="searchButton">
+                ⌕
+            </button>
+
+        </section>
+
+
+        <!-- Clock -->
+        <section class="clock">
+
+            <div id="clockTime">
+                00:00:00
+            </div>
+
+            <small id="clockDate">
+                15 August 2026
+            </small>
+
+        </section>
+
+    </header>
+
+
+    <!-- =========================================
+         LEFT MARAUDER'S MAP EMBLEM
+    ========================================== -->
+
+    <aside class="map-emblem">
+
+        <img
+            src="assets/images/marauder-logo.png"
+            alt="The Marauder's Map"
+        >
+
+    </aside>
+
+    <!-- =========================================
+         MAIN MAP
+    ========================================== -->
+
+    <main id="mapViewport">
+
+        <div id="mapWorld">
+
+            <svg
+                id="campusMap"
+                viewBox="0 0 1200 800"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <defs>
+
+                    <filter id="ink-wobble">
+                        <feTurbulence
+                            type="fractalNoise"
+                            baseFrequency="0.035"
+                            numOctaves="2"
+                            seed="4"
+                            result="noise"
+                        />
+
+                        <feDisplacementMap
+                            in="SourceGraphic"
+                            in2="noise"
+                            scale="1.5"
+                        />
+                    </filter>
+                </defs>            
+
+                <!-- =====================================================
+                    MAP BASE
+                ====================================================== -->
+
+                <rect
+                    width="1200"
+                    height="800"
+                    fill="transparent"
+                />
+
+
+                <!-- =====================================================
+                    ROADS
+                ====================================================== -->
+
+                <g id="roadLayer">
+
+                    <!-- Main campus road -->
+                    <path
+                        class="map-road"
+                        d="M 120 438
+                        C 260 425, 365 430, 470 435
+                        C 600 442, 720 438, 840 430
+                        C 950 422, 1030 425, 1100 405"
+                    />
+
+                    <!-- Upper curved road -->
+                    <path
+                        class="map-road"
+                        d="M 300 285
+                        C 430 275, 535 245, 650 235
+                        C 780 222, 900 235, 1035 260"
+                    />
+
+                    <!-- Right-side road -->
+                    <path
+                        class="map-road"
+                        d="M 1005 210
+                        C 1018 300, 1020 395, 1005 490
+                        C 995 570, 960 640, 900 680"
+                    />
+
+                    <!-- Lower campus road -->
+                    <path
+                        class="map-road"
+                        d="M 285 650
+                        C 420 642, 545 650, 670 660
+                        C 790 670, 900 675, 980 640"
+                    />
+
+                </g>
+
+                <!-- =====================================================
+                    CAMPUS FOOTPATHS
+                ====================================================== -->
+
+                <g id="pathLayer">
+
+                    <!-- Main central walkway -->
+                    <path
+                        class="map-path"
+                        d="M 420 430
+                        C 430 390, 440 350, 470 320
+                        C 500 290, 535 275, 570 265"
+                    />
+
+                    <!-- EEE walkway -->
+                    <path
+                        class="map-path"
+                        d="M 570 265
+                        C 625 270, 680 275, 735 270
+                        C 775 265, 805 255, 830 245"
+                    />
+
+                    <!-- Main → Library → Auditorium -->
+                    <path
+                        class="map-path"
+                        d="M 580 430
+                        C 630 420, 675 420, 720 425
+                        C 770 430, 810 425, 850 410"
+                    />
+
+                    <!-- Main → Cafeteria -->
+                    <path
+                        class="map-path"
+                        d="M 520 470
+                        C 540 490, 575 505, 620 510"
+                    />
+
+                    <!-- Cafeteria → CS block -->
+                    <path
+                        class="map-path"
+                        d="M 650 535
+                        C 660 550, 665 565, 660 580"
+                    />
+
+                    <!-- CS → Civil Lab -->
+                    <path
+                        class="map-path"
+                        d="M 690 600
+                        C 750 585, 810 570, 870 560
+                        C 900 555, 925 550, 950 545"
+                    />
+
+                    <!-- Main → Civil Block -->
+                    <path
+                        class="map-path"
+                        d="M 475 475
+                        C 465 510, 470 535, 485 555"
+                    />
+
+                    <!-- Main → Mechanical Workshop -->
+                    <path
+                        class="map-path"
+                        d="M 425 400
+                        C 395 390, 370 385, 350 390"
+                    />
+
+                </g>
+
+                <g id="boundaryLayer">
+
+                    <path
+                        class="campus-boundary"
+                        d="
+                            M 270 245
+                            C 390 215, 520 190, 650 200
+                            C 790 190, 930 215, 1010 260
+                            C 1035 360, 1030 500, 990 610
+                            C 900 680, 760 700, 610 680
+                            C 450 690, 330 665, 260 610
+                            C 230 500, 235 360, 270 245
+                            Z
+                        "
+                    />
+
+                </g>                
+                <!-- =====================================================
+                    BUILDINGS
+                ====================================================== -->
+
+                <g
+                    id="buildingLayer"
+                    transform="translate(600 420) scale(0.90) translate(-600 -420)"
+                >
+
+                    <!-- =========================
+                        COLLEGE CANTEEN
+                    ========================== -->
+
+                    <path
+                        class="map-building"
+                        d="
+                            M 860 125
+                            L 970 115
+                            L 985 180
+                            L 875 190
+                            Z
+                        "
+                    />
+
+                    <text
+                        class="map-label"
+                        x="922"
+                        y="150"
+                    >
+                        College
+                    </text>
+
+                    <text
+                        class="map-label"
+                        x="922"
+                        y="170"
+                    >
+                        Canteen
+                    </text>
+
+
+                    <!-- =========================
+                        EEE WORKSHOP
+                    ========================== -->
+
+                    <path
+                        class="map-building"
+                        d="
+                            M 535 225
+                            L 610 190
+                            L 660 225
+                            L 625 285
+                            L 550 275
+                            Z
+                        "
+                    />
+
+                    <text
+                        class="map-label small"
+                        x="590"
+                        y="245"
+                    >
+                        EEE Workshop
+                    </text>
+
+
+                    <!-- =========================
+                        EEE BLOCK
+                    ========================== -->
+
+                    <path
+                        class="map-building"
+                        d="
+                            M 665 215
+                            L 790 215
+                            L 790 245
+                            L 770 245
+                            L 770 300
+                            L 700 300
+                            L 700 270
+                            L 665 270
+                            Z
+                        "
+                    />
+
+                    <text
+                        class="map-label"
+                        x="728"
+                        y="258"
+                    >
+                        EEE Block
+                    </text>
+
+
+                    <!-- =========================
+                        F BLOCK
+                    ========================== -->
+
+                    <path
+                        class="map-building"
+                        d="
+                            M 820 210
+                            L 930 205
+                            L 940 260
+                            L 825 270
+                            Z
+                        "
+                    />
+
+                    <text
+                        class="map-label"
+                        x="880"
+                        y="240"
+                    >
+                        F Block
+                    </text>
+
+
+                    <!-- =========================
+                        MECHANICAL WORKSHOP
+                    ========================== -->
+
+                    <path
+                        class="map-building"
+                        d="
+                            M 330 330
+                            L 395 325
+                            L 405 405
+                            L 335 410
+                            Z
+                        "
+                    />
+
+                    <text
+                        class="map-label small"
+                        x="368"
+                        y="360"
+                    >
+                        Mechanical
+                    </text>
+
+                    <text
+                        class="map-label small"
+                        x="368"
+                        y="378"
+                    >
+                        Workshop
+                    </text>
+
+
+                    <!-- =========================
+                        MAIN BLOCK
+                    ========================== -->
+
+                    <path
+                        class="map-building main"
+                        d="
+                            M 440 325
+                            L 590 315
+                            L 620 350
+                            L 615 470
+                            L 450 475
+                            L 425 445
+                            L 430 350
+                            Z
+                        "
+                    />
+
+                    <text
+                        class="map-label large"
+                        x="520"
+                        y="390"
+                    >
+                        Main
+                    </text>
+
+                    <text
+                        class="map-label large"
+                        x="520"
+                        y="415"
+                    >
+                        Block
+                    </text>
+
+
+                    <!-- =========================
+                        LIBRARY
+                    ========================== -->
+
+                    <path
+                        class="map-building"
+                        d="
+                            M 625 330
+                            L 700 330
+                            L 705 455
+                            L 625 455
+                            Z
+                        "
+                    />
+
+                    <text
+                        class="map-label"
+                        x="665"
+                        y="400"
+                    >
+                        Library
+                    </text>
+
+
+                    <!-- =========================
+                        AUDITORIUM
+                    ========================== -->
+
+                    <path
+                        class="map-building"
+                        d="
+                            M 720 335
+                            L 820 330
+                            L 825 450
+                            L 720 455
+                            Z
+                        "
+                    />
+
+                    <text
+                        class="map-label"
+                        x="772"
+                        y="398"
+                    >
+                        Auditorium
+                    </text>
+
+
+                    <!-- =========================
+                        E&C BLOCK
+                    ========================== -->
+
+                    <path
+                        class="map-building"
+                        d="
+                            M 850 330
+                            L 920 325
+                            L 920 350
+                            L 950 350
+                            L 950 430
+                            L 915 430
+                            L 915 455
+                            L 845 450
+                            L 845 390
+                            L 830 390
+                            L 830 350
+                            L 850 350
+                            Z
+                        "
+                    />
+
+                    <text
+                        class="map-label small"
+                        x="890"
+                        y="375"
+                    >
+                        Electronics
+                    </text>
+
+                    <text
+                        class="map-label small"
+                        x="890"
+                        y="393"
+                    >
+                        &amp;
+                    </text>
+
+                    <text
+                        class="map-label small"
+                        x="890"
+                        y="411"
+                    >
+                        Communication
+                    </text>
+
+                    <text
+                        class="map-label small"
+                        x="890"
+                        y="429"
+                    >
+                        Block
+                    </text>
+
+
+                    <!-- =========================
+                        CIVIL LAB
+                    ========================== -->
+
+                    <path
+                        class="map-building"
+                        d="
+                            M 970 330
+                            L 1030 325
+                            L 1040 465
+                            L 980 470
+                            Z
+                        "
+                    />
+
+                    <text
+                        class="map-label small"
+                        x="1005"
+                        y="395"
+                    >
+                        Civil
+                    </text>
+
+                    <text
+                        class="map-label small"
+                        x="1005"
+                        y="413"
+                    >
+                        Labs
+                    </text>
+
+
+                    <!-- =========================
+                        CO-OPERATIVE STORE
+                    ========================== -->
+
+                    <path
+                        class="map-building"
+                        d="
+                            M 310 480
+                            L 410 480
+                            L 410 530
+                            L 385 530
+                            L 385 565
+                            L 310 565
+                            Z
+                        "
+                    />
+
+                    <text
+                        class="map-label small"
+                        x="360"
+                        y="515"
+                    >
+                        Co-operative
+                    </text>
+
+                    <text
+                        class="map-label small"
+                        x="360"
+                        y="532"
+                    >
+                        Store
+                    </text>
+
+
+                    <!-- =========================
+                        COLLEGE CAFETERIA
+                    ========================== -->
+
+                    <path
+                        class="map-building"
+                        d="
+                            M 580 485
+                            L 690 485
+                            L 690 540
+                            L 580 540
+                            Z
+                        "
+                    />
+
+                    <text
+                        class="map-label small"
+                        x="635"
+                        y="515"
+                    >
+                        College Cafeteria
+                    </text>
+
+
+                    <!-- =========================
+                        CIVIL BLOCK
+                    ========================== -->
+
+                    <path
+                        class="map-building"
+                        d="
+                            M 455 535
+                            L 535 535
+                            L 540 625
+                            L 450 625
+                            L 445 575
+                            Z
+                        "
+                    />
+
+                    <text
+                        class="map-label"
+                        x="492"
+                        y="575"
+                    >
+                        CIVIL
+                    </text>
+
+                    <text
+                        class="map-label"
+                        x="492"
+                        y="595"
+                    >
+                        BLOCK
+                    </text>
+
+
+                    <!-- =========================
+                        CS / IT BLOCK
+                    ========================== -->
+
+                    <path
+                        class="map-building"
+                        d="
+                            M 570 550
+                            L 690 550
+                            L 690 635
+                            L 565 635
+                            Z
+                        "
+                    />
+
+                    <text
+                        class="map-label small"
+                        x="630"
+                        y="575"
+                    >
+                        Computer
+                    </text>
+
+                    <text
+                        class="map-label small"
+                        x="630"
+                        y="592"
+                    >
+                        Science
+                    </text>
+
+                    <text
+                        class="map-label small"
+                        x="630"
+                        y="609"
+                    >
+                        &amp; Information
+                    </text>
+
+                    <text
+                        class="map-label small"
+                        x="630"
+                        y="626"
+                    >
+                        Technology
+                    </text>
+
+
+                    <!-- =========================
+                        CIVIL LAB LOWER
+                    ========================== -->
+
+                    <path
+                        class="map-building"
+                        d="
+                            M 750 530
+                            L 970 505
+                            L 980 585
+                            L 760 615
+                            Z
+                        "
+                    />
+
+                    <text
+                        class="map-label"
+                        x="865"
+                        y="565"
+                    >
+                        Civil Lab
+                    </text>
+
+
+                    <!-- =========================
+                        BASKETBALL COURT
+                    ========================== -->
+
+                    <rect
+                        x="215"
+                        y="495"
+                        width="85"
+                        height="145"
+                        class="sports-area"
+                    />
+
+                    <text
+                        class="map-label small"
+                        x="258"
+                        y="565"
+                    >
+                        Basketball
+                    </text>
+
+
+                    <!-- =========================
+                        PARKING
+                    ========================== -->
+
+                    <rect
+                        x="125"
+                        y="485"
+                        width="75"
+                        height="150"
+                        class="parking-area"
+                    />
+
+                    <text
+                        class="parking-symbol"
+                        x="162"
+                        y="565"
+                    >
+                        P
+                    </text>
+
+
+                    <!-- =========================
+                        BUS PLACE
+                    ========================== -->
+
+                    <path
+                        class="map-building"
+                        d="
+                            M 235 320
+                            L 315 320
+                            L 315 410
+                            L 235 410
+                            Z
+                        "
+                    />
+
+                    <text
+                        class="map-label small"
+                        x="275"
+                        y="360"
+                    >
+                        College
+                    </text>
+
+                    <text
+                        class="map-label small"
+                        x="275"
+                        y="378"
+                    >
+                        Bus Place
+                    </text>
+
+
+                </g>
+
+
+                <!-- =====================================================
+                    LANDMARKS
+                ====================================================== -->
+
+                <g id="landmarkLayer">
+
+                    <!-- Campus title -->
+                    <text
+                        class="campus-title"
+                        x="600"
+                        y="95"
+                    >
+                        College of Engineering Trikaripur, Cheemeni
+                    </text>
+
+                </g>
+
+
+                <!-- =====================================================
+                    FUTURE DYNAMIC LAYERS
+                ====================================================== -->
+
+<!-- =====================================================
+     DYNAMIC LAYERS
+===================================================== -->
+
+                <g id="crowdLayer">
+
+                    <!-- Low crowd -->
+                    <circle
+                        class="crowd-zone crowd-low"
+                        cx="520"
+                        cy="430"
+                        r="45"
+                    />
+
+                    <!-- Moderate crowd -->
+                    <circle
+                        class="crowd-zone crowd-medium"
+                        cx="650"
+                        cy="510"
+                        r="55"
+                    />
+
+                    <!-- High crowd -->
+                    <circle
+                        class="crowd-zone crowd-high"
+                        cx="775"
+                        cy="420"
+                        r="65"
+                    />
+
+                    <!-- Very high crowd -->
+                    <circle
+                        class="crowd-zone crowd-very-high"
+                        cx="880"
+                        cy="550"
+                        r="70"
+                    />
+
+                </g>
+                <g id="footprintLayer">
+
+                    <!-- One movable pair of footprints -->
+                    <g id="demoFootprints" class="footprint-pair">
+
+                        <ellipse
+                            class="foot-left"
+                            cx="500"
+                            cy="400"
+                            rx="5"
+                            ry="11"
+                            transform="rotate(-15 500 400)"
+                        />
+
+                        <ellipse
+                            class="foot-right"
+                            cx="518"
+                            cy="410"
+                            rx="5"
+                            ry="11"
+                            transform="rotate(-15 518 410)"
+                        />
+
+                    </g>
+
+                </g>
+
+                <g id="peopleLayer">
+
+                    <!-- ADITH -->
+
+                    <g id="person-1" class="map-person">
+
+                        <g class="person-footprints">
+                            <ellipse
+                                cx="-8"
+                                cy="8"
+                                rx="3"
+                                ry="7"
+                            />
+
+                            <ellipse
+                                cx="8"
+                                cy="8"
+                                rx="3"
+                                ry="7"
+                            />
+                        </g>
+
+                        <circle
+                            class="person-dot"
+                            r="6"
+                        />
+
+                        <text
+                            class="person-name"
+                            x="10"
+                            y="4"
+                        >
+                            Adith
+                        </text>
+
+                    </g>
+
+
+                    <!-- FRIEND -->
+
+                    <g id="person-2" class="map-person">
+
+                        <g class="person-footprints">
+                            <ellipse
+                                cx="-8"
+                                cy="8"
+                                rx="3"
+                                ry="7"
+                            />
+
+                            <ellipse
+                                cx="8"
+                                cy="8"
+                                rx="3"
+                                ry="7"
+                            />
+                        </g>
+
+                        <circle
+                            class="person-dot friend"
+                            r="6"
+                        />
+
+                        <text
+                            class="person-name"
+                            x="10"
+                            y="4"
+                        >
+                            Friend
+                        </text>
+
+                    </g>
+
+
+                    <!-- SOMEONE -->
+
+                    <g id="person-3" class="map-person">
+
+                        <g class="person-footprints">
+                            <ellipse
+                                cx="-8"
+                                cy="8"
+                                rx="3"
+                                ry="7"
+                            />
+
+                            <ellipse
+                                cx="8"
+                                cy="8"
+                                rx="3"
+                                ry="7"
+                            />
+                        </g>
+
+                        <circle
+                            class="person-dot friend"
+                            r="6"
+                        />
+
+                        <text
+                            class="person-name"
+                            x="10"
+                            y="4"
+                        >
+                            Someone
+                        </text>
+
+                    </g>
+
+                </g>
+            </svg>
+        </div>
+
+    </main>
+
+
+    <!-- =========================================
+         RIGHT LEGEND
+    ========================================== -->
+
+    <aside class="legend-panel">
+
+        <h2>MAP LEGEND</h2>
+
+
+        <div class="legend-item">
+
+            <span class="legend-icon you"></span>
+
+            <span>You</span>
+
+        </div>
+
+
+        <div class="legend-item">
+
+            <span class="legend-icon friend"></span>
+
+            <span>Friend</span>
+
+        </div>
+
+
+        <div class="legend-item">
+
+            <span class="footprint-icon">
+                ••
+            </span>
+
+            <span>Footprints</span>
+
+        </div>
+
+
+        <div class="legend-divider"></div>
+
+
+        <h2>CROWD LEVEL</h2>
+
+
+        <div class="crowd-level low">
+            Low
+        </div>
+
+        <div class="crowd-level moderate">
+            Moderate
+        </div>
+
+        <div class="crowd-level high">
+            High
+        </div>
+
+        <div class="crowd-level very-high">
+            Very High
+        </div>
+        <div class="crowd-total">
+
+            <span>MAGICAL PRESENCE</span>
+
+            <strong id="presenceCount">
+                127
+            </strong>
+
+            <small>
+                signatures detected
+            </small>
+
+        </div>        
+
+    </aside>
+
+
+    <!-- =========================================
+         MAP CONTROLS
+    ========================================== -->
+
+    <section class="map-controls">
+
+        <div class="controls-title">
+            MAP CONTROLS
+        </div>
+
+
+        <button id="zoomIn">
+            ⊕
+            <span>Zoom In</span>
+        </button>
+
+
+        <button id="zoomOut">
+            ⊖
+            <span>Zoom Out</span>
+        </button>
+
+
+        <button id="recenter">
+            ◎
+            <span>Recenter</span>
+        </button>
+
+
+        <button id="mischief">
+            ✣
+            <span>Mischief Managed</span>
+        </button>
+
+    </section>
+
+
+    <!-- =========================================
+         COMPASS
+    ========================================== -->
+
+    <div class="compass">
+        <img
+            src="assets/images/compass.png"
+            alt="Compass"
+        >
+    </div>
+
+    <!-- =========================================
+         BOTTOM RIBBONS
+    ========================================== -->
+
+    <button
+        id="toggleNames"
+        class="bottom-ribbon left-ribbon"
+    >
+        HIDE NAMES
+    </button>
+
+
+    <div class="campus-ribbon">
+
+        COLLEGE OF ENGINEERING TRIKARIPUR, CHEEMENI
+
+    </div>
+
+
+    <button
+        id="followFootsteps"
+        class="bottom-ribbon right-ribbon"
+    >
+        FOLLOW FOOTSTEPS
+    </button>
+
+</div>
+
+
+<script src="app.js"></script>
+
+</body>
+</html>

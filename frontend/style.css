@@ -1,0 +1,1450 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    overflow: hidden;
+
+    color: #382313;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+}
+
+
+/* =========================================================
+   OLD PARCHMENT
+========================================================= */
+
+#app {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(244, 218, 166, 0.75) 0%,
+            rgba(224, 190, 126, 0.55) 48%,
+            rgba(177, 124, 66, 0.75) 100%
+        ),
+
+        radial-gradient(
+            ellipse at 12% 18%,
+            rgba(92, 49, 19, 0.18),
+            transparent 28%
+        ),
+
+        radial-gradient(
+            ellipse at 88% 82%,
+            rgba(72, 38, 15, 0.16),
+            transparent 30%
+        ),
+
+        #d2ae70;
+}
+
+/* =========================================================
+   PAPER GRAIN
+========================================================= */
+
+#app::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 200;
+
+    opacity: 0.42;
+
+    background:
+
+        /* fine paper fibres */
+        repeating-linear-gradient(
+            87deg,
+            rgba(70, 40, 18, 0.035) 0px,
+            rgba(70, 40, 18, 0.035) 1px,
+            transparent 1px,
+            transparent 5px
+        ),
+
+        repeating-linear-gradient(
+            12deg,
+            rgba(90, 50, 20, 0.025) 0px,
+            rgba(90, 50, 20, 0.025) 1px,
+            transparent 1px,
+            transparent 7px
+        ),
+
+        /* scattered old-paper marks */
+        radial-gradient(
+            circle at 18% 31%,
+            rgba(80, 42, 15, 0.10) 0px,
+            transparent 70px
+        ),
+
+        radial-gradient(
+            circle at 71% 19%,
+            rgba(90, 45, 15, 0.08) 0px,
+            transparent 90px
+        ),
+
+        radial-gradient(
+            circle at 42% 74%,
+            rgba(80, 40, 12, 0.07) 0px,
+            transparent 110px
+        ),
+
+        radial-gradient(
+            circle at 84% 61%,
+            rgba(70, 35, 12, 0.09) 0px,
+            transparent 80px
+        );
+
+    background-size:
+        auto,
+        auto,
+        420px 350px,
+        510px 430px,
+        470px 390px,
+        390px 330px;
+
+    mix-blend-mode: multiply;
+}
+
+/* =========================================================
+   DARK AGED EDGES
+========================================================= */
+
+#app::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 201;
+
+    box-shadow:
+        inset 0 0 45px rgba(65, 32, 10, 0.50),
+        inset 0 0 120px rgba(75, 38, 12, 0.28),
+        inset 0 0 220px rgba(90, 45, 15, 0.12);
+}
+
+/* =========================================================
+   TOP HEADER
+========================================================= */
+
+.top-header {
+
+    position: absolute;
+
+    top: 18px;
+    left: 25px;
+    right: 25px;
+
+    height: 80px;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    z-index: 50;
+
+}
+
+
+/* =========================================================
+   MARAUDERS TEXT
+========================================================= */
+
+.marauders {
+
+    width: 150px;
+
+    text-align: center;
+
+    line-height: 1;
+
+    font-style: italic;
+
+    text-shadow:
+        0 1px 0 rgba(255,255,255,.15);
+
+}
+
+.marauders span {
+
+    display: block;
+
+    margin-bottom: 3px;
+
+    font-size: 13px;
+
+}
+
+.marauders strong {
+
+    display: block;
+
+    font-size: 17px;
+
+    letter-spacing: 2px;
+
+}
+
+.marauders small {
+
+    display: block;
+
+    margin-top: 10px;
+
+    font-size: 11px;
+
+}
+
+
+/* =========================================================
+   OATH IMAGE
+========================================================= */
+
+.oath-ribbon {
+
+    width: 365px;
+
+    height: 75px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+.oath-ribbon img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+
+    filter:
+        sepia(.15)
+        contrast(.95)
+        drop-shadow(
+            0 3px 4px rgba(50, 25, 8, .22)
+        );
+
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.search {
+
+    display: flex;
+
+    width: 280px;
+    height: 38px;
+
+    border: 1px solid #66421f;
+
+    border-radius: 22px;
+
+    overflow: hidden;
+
+    background:
+        rgba(218, 181, 116, .42);
+
+    box-shadow:
+        inset 0 1px 3px rgba(70, 35, 10, .15);
+
+}
+
+.search input {
+
+    flex: 1;
+
+    min-width: 0;
+
+    border: 0;
+    outline: 0;
+
+    padding: 0 16px;
+
+    background: transparent;
+
+    color: #382313;
+
+    font-family: Georgia, serif;
+
+    font-size: 14px;
+
+    font-style: italic;
+
+}
+
+.search input::placeholder {
+
+    color: #684827;
+
+    opacity: .8;
+
+}
+
+.search button {
+
+    width: 45px;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #382313;
+
+    font-size: 21px;
+
+    cursor: pointer;
+
+}
+
+
+/* =========================================================
+   CLOCK
+========================================================= */
+
+.clock {
+
+    min-width: 145px;
+
+    padding: 7px 15px;
+
+    border: 1px solid #422512;
+
+    background:
+        linear-gradient(
+            145deg,
+            #58371d,
+            #35200f
+        );
+
+    color: #d9b16b;
+
+    text-align: center;
+
+    box-shadow:
+        inset 0 0 10px rgba(0,0,0,.4),
+        0 3px 7px rgba(50,25,10,.2);
+
+}
+
+#clockTime {
+
+    font-size: 19px;
+
+}
+
+.clock small {
+
+    font-size: 10px;
+
+}
+
+
+/* =========================================================
+   MARAUDER LOGO
+========================================================= */
+
+.map-emblem {
+
+    position: absolute;
+
+    left: 12px;
+    top: 170px;
+
+    width: 190px;
+
+    z-index: 50;
+
+}
+
+.map-emblem img {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    object-fit: contain;
+
+    filter:
+        sepia(.08)
+        contrast(.96)
+        drop-shadow(
+            0 5px 6px rgba(50, 25, 8, .22)
+        );
+
+}
+
+
+/* =========================================================
+   MAP VIEWPORT
+========================================================= */
+
+#mapViewport {
+
+    position: absolute;
+
+    left: 190px;
+    right: 230px;
+
+    top: 100px;
+    bottom: 75px;
+
+    overflow: hidden;
+
+    cursor: grab;
+
+    z-index: 5;
+
+}
+
+#mapViewport.dragging {
+
+    cursor: grabbing;
+
+}
+
+
+/* =========================================================
+   MAP
+========================================================= */
+
+#mapWorld {
+
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    transform-origin: center center;
+
+    user-select: none;
+
+}
+
+#campusMap {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+}
+
+.map-background {
+
+    fill: transparent;
+
+}
+
+.map-road {
+    fill: none;
+
+    stroke: rgba(76, 48, 25, 0.55);
+
+    stroke-width: 4;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    filter: url(#ink-soft);
+}
+
+.map-path {
+    fill: none;
+
+    stroke: rgba(83, 55, 30, 0.38);
+
+    stroke-width: 2.2;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    stroke-dasharray: 3 7;
+
+    opacity: 0.75;
+}
+
+.campus-boundary {
+    fill: rgba(150, 108, 58, 0.035);
+
+    stroke: rgba(72, 43, 22, 0.42);
+
+    stroke-width: 2;
+
+    stroke-dasharray: 7 6;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    filter: url(#ink-soft);
+}
+/* =========================================================
+   CAMPUS MAP DRAWING
+========================================================= */
+
+.map-building {
+    fill: rgba(185, 151, 96, 0.72);
+
+    stroke: #4b2d17;
+
+    stroke-width: 2;
+
+    stroke-linejoin: round;
+
+    filter:
+        drop-shadow(
+            1px 2px 1px rgba(55, 28, 10, 0.18)
+        );
+}
+
+.map-building.main {
+    fill: rgba(157, 108, 61, 0.78);
+
+    stroke: #432713;
+
+    stroke-width: 3;
+}
+
+
+/* Labels */
+
+.map-label {
+    fill: #3b2413;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 16px;
+
+    text-anchor: middle;
+
+    pointer-events: none;
+}
+
+.map-label.small {
+    font-size: 12px;
+}
+
+.map-label.large {
+    font-size: 18px;
+}
+
+
+/* Campus title */
+
+.campus-title {
+    fill: #382313;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 22px;
+
+    font-style: italic;
+
+    text-anchor: middle;
+
+    letter-spacing: 1px;
+}
+
+
+/* Basketball */
+
+.sports-area {
+    fill: rgba(112, 82, 43, 0.30);
+
+    stroke: #4b2d17;
+
+    stroke-width: 2;
+}
+
+
+/* Parking */
+
+.parking-area {
+    fill: rgba(130, 105, 67, 0.18);
+
+    stroke: #5a3920;
+
+    stroke-width: 2;
+}
+
+.parking-symbol {
+    fill: #3b2413;
+
+    font-family: Georgia, serif;
+
+    font-size: 30px;
+
+    text-anchor: middle;
+}
+
+/* =========================================================
+   LEGEND
+========================================================= */
+
+.legend-panel {
+
+    position: absolute;
+
+    right: 15px;
+    top: 112px;
+
+    width: 190px;
+
+    padding: 18px;
+
+    border: 1px solid #68421f;
+
+    background:
+
+        linear-gradient(
+            rgba(216, 181, 119, .72),
+            rgba(202, 164, 100, .72)
+        );
+
+    box-shadow:
+        inset 0 0 15px rgba(80,40,10,.08),
+        0 3px 8px rgba(60,30,10,.12);
+
+    z-index: 50;
+
+}
+
+.legend-panel h2 {
+
+    margin: 0 0 13px;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+}
+
+.legend-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 10px 0;
+
+    font-size: 14px;
+
+}
+
+.legend-icon {
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+
+    border: 1px solid #432817;
+
+}
+
+.legend-icon.you {
+
+    background: #741c2b;
+
+}
+
+.legend-icon.friend {
+
+    background: #2f6236;
+
+}
+
+.footprint-icon {
+
+    width: 28px;
+
+    font-size: 16px;
+
+    letter-spacing: 5px;
+
+}
+
+.legend-divider {
+
+    height: 1px;
+
+    margin: 15px 0;
+
+    background: #76502b;
+
+}
+
+.crowd-level {
+
+    padding: 6px 8px;
+
+    margin: 7px 0;
+
+    border: 1px solid rgba(70,40,15,.15);
+
+}
+
+.crowd-level.low {
+
+    background: rgba(90,110,55,.45);
+
+}
+
+.crowd-level.moderate {
+
+    background: rgba(185,150,50,.5);
+
+}
+
+.crowd-level.high {
+
+    background: rgba(205,110,40,.55);
+
+}
+
+.crowd-level.very-high {
+
+    background: rgba(165,55,35,.65);
+
+}
+
+
+/* =========================================================
+   MAP CONTROLS
+========================================================= */
+
+.map-controls {
+
+    position: absolute;
+
+    left: 18px;
+    bottom: 22px;
+
+    width: 155px;
+
+    z-index: 50;
+
+}
+
+.controls-title {
+
+    padding: 6px 10px;
+
+    border: 1px solid #694624;
+
+    background:
+        rgba(208, 170, 106, .68);
+
+    font-size: 14px;
+
+}
+
+.map-controls button {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    width: 100%;
+
+    padding: 6px 9px;
+
+    border: 1px solid #79532d;
+
+    border-top: 0;
+
+    background:
+        rgba(210, 174, 111, .55);
+
+    color: #3b2616;
+
+    font-family: Georgia, serif;
+
+    text-align: left;
+
+    cursor: pointer;
+
+}
+
+.map-controls button:hover {
+
+    background:
+        rgba(190, 150, 88, .8);
+
+}
+
+
+/* =========================================================
+   COMPASS
+========================================================= */
+
+.compass {
+    position: absolute;
+
+    right: 25px;
+    bottom: 18px;
+
+    width: 115px;
+    height: 115px;
+
+    z-index: 20;
+
+    pointer-events: none;
+}
+
+.compass img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+
+    filter:
+        sepia(0.25)
+        contrast(1.05);
+}
+
+/* =========================================================
+   BOTTOM RIBBONS
+========================================================= */
+
+.bottom-ribbon {
+
+    position: absolute;
+
+    bottom: 15px;
+
+    padding: 8px 18px;
+
+    border: 1px solid #704a27;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(221,190,133,.82),
+            rgba(195,155,91,.82)
+        );
+
+    color: #3b2616;
+
+    font-family: Georgia, serif;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    z-index: 50;
+
+}
+
+.left-ribbon {
+
+    left: 18px;
+
+}
+
+.right-ribbon {
+
+    right: 250px;
+
+}
+
+.campus-ribbon {
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 15px;
+
+    transform: translateX(-50%);
+
+    padding: 9px 30px;
+
+    border: 1px solid #704a27;
+
+    background:
+        rgba(214,181,124,.7);
+
+    font-size: 13px;
+
+    font-style: italic;
+
+    z-index: 50;
+
+}
+.footprint-pair {
+
+    fill: #321d10;
+
+    opacity: 0.8;
+
+    pointer-events: none;
+
+    filter: url(#ink-soft);
+
+    animation:
+        footprintFade
+        2.8s
+        ease-in-out
+        infinite alternate;
+}
+
+
+@keyframes footprintFade {
+
+    0% {
+        opacity: 0.25;
+    }
+
+    50% {
+        opacity: 0.65;
+    }
+
+    100% {
+        opacity: 0.9;
+    }
+
+}
+/* =========================================================
+   OLD PAPER FADING
+========================================================= */
+
+.top-header,
+.legend-panel,
+.map-controls,
+.bottom-ribbon,
+.campus-ribbon,
+.search {
+
+    filter: sepia(.08);
+
+}
+/* =========================================================
+   CROWD HEAT ZONES
+========================================================= */
+
+.crowd-zone {
+
+    pointer-events: none;
+
+    mix-blend-mode: multiply;
+
+    animation:
+        crowdPulse
+        3s
+        ease-in-out
+        infinite alternate;
+
+}
+
+
+/* Low */
+
+.crowd-low {
+
+    fill: rgba(110, 130, 55, 0.18);
+
+}
+
+
+/* Moderate */
+
+.crowd-medium {
+
+    fill: rgba(190, 150, 45, 0.22);
+
+}
+
+
+/* High */
+
+.crowd-high {
+
+    fill: rgba(190, 85, 35, 0.25);
+
+}
+
+
+/* Very high */
+
+.crowd-very-high {
+
+    fill: rgba(160, 35, 30, 0.32);
+
+}
+
+
+@keyframes crowdPulse {
+
+    from {
+        opacity: 0.55;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+/* =========================================================
+   PRESENCE COUNTER
+========================================================= */
+
+.crowd-total {
+
+    margin-top: 18px;
+
+    padding-top: 14px;
+
+    border-top:
+        1px solid
+        rgba(70, 40, 15, .45);
+
+    text-align: center;
+
+}
+
+
+.crowd-total span {
+
+    display: block;
+
+    font-size: 10px;
+
+    letter-spacing: 1.5px;
+
+}
+
+
+.crowd-total strong {
+
+    display: block;
+
+    margin: 4px 0;
+
+    font-size: 28px;
+
+}
+
+
+.crowd-total small {
+
+    font-size: 10px;
+
+    font-style: italic;
+
+    opacity: .75;
+
+}
+
+/* =========================================================
+   PEOPLE
+========================================================= */
+
+.map-person {
+    pointer-events: none;
+
+    filter:
+        url(#ink-soft);
+}
+
+
+.person-dot {
+
+    fill: #6f1824;
+
+    stroke: #32170d;
+
+    stroke-width: 1.5;
+
+    animation:
+        personPulse
+        1.8s
+        ease-in-out
+        infinite alternate;
+}
+
+
+.person-dot.friend {
+
+    fill: #315c37;
+
+}
+
+
+.person-name {
+
+    fill: #382313;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 13px;
+
+    font-style: italic;
+
+    paint-order: stroke;
+
+    stroke:
+        rgba(218, 184, 120, .75);
+
+    stroke-width: 3px;
+
+    stroke-linejoin: round;
+
+}
+
+
+@keyframes personPulse {
+
+    from {
+        opacity: .55;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+.person-footprints {
+
+    fill: #382313;
+
+    opacity: 0.35;
+
+    transform: translateY(12px);
+
+    animation:
+        footprintFade
+        2.5s
+        ease-in-out
+        infinite alternate;
+
+}
+
+
+@keyframes footprintFade {
+
+    from {
+        opacity: 0.15;
+    }
+
+    to {
+        opacity: 0.55;
+    }
+
+}
+/* =========================================================
+   MAGIC OPEN / CLOSE SCREEN
+========================================================= */
+
+.magic-screen {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #e7d09b 0%,
+            #d1ad6e 55%,
+            #9d713d 100%
+        );
+
+    transition:
+        opacity 1.2s ease,
+        visibility 1.2s ease;
+
+}
+
+
+/* Intro logo */
+
+.intro-logo {
+
+    width: 280px;
+
+    max-width: 65vw;
+
+    margin-bottom: 30px;
+
+    opacity: .9;
+}
+
+
+/* Intro text */
+
+.intro-text {
+
+    margin-bottom: 25px;
+
+    color: #3c2514;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 20px;
+
+    font-style: italic;
+
+    text-align: center;
+}
+
+
+/* Opening button */
+
+#openMap {
+
+    padding: 12px 24px;
+
+    border: 1px solid
+        rgba(60, 35, 15, .55);
+
+    background:
+        rgba(230, 202, 150, .45);
+
+    color: #382313;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 15px;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition:
+        background .3s ease,
+        transform .3s ease;
+}
+
+
+#openMap:hover {
+
+    background:
+        rgba(230, 202, 150, .75);
+
+    transform:
+        scale(1.04);
+
+}
+
+
+/* =========================================================
+   MAP STATE
+========================================================= */
+
+#app {
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition:
+        opacity 1.2s ease,
+        visibility 1.2s ease;
+}
+
+
+body.map-open #magicIntro {
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+}
+
+
+body.map-open #app {
+
+    opacity: 1;
+
+    visibility: visible;
+
+}
+
+
+/* =========================================================
+   MISCHIEF MANAGED
+========================================================= */
+
+.mischief-button {
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 18px;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 100;
+
+    padding: 9px 18px;
+
+    border: 1px solid
+        rgba(65, 38, 17, .5);
+
+    background:
+        rgba(215, 181, 120, .55);
+
+    color: #382313;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 12px;
+
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+
+    transition:
+        opacity .3s ease,
+        background .3s ease;
+}
+
+
+.mischief-button:hover {
+
+    background:
+        rgba(215, 181, 120, .85);
+
+}
+
+/* =========================================================
+   HIDDEN LABELS
+========================================================= */
+
+.names-hidden .map-label {
+
+    opacity: 0;
+
+}
+/* =========================================================
+   HAND-DRAWN BUILDINGS
+========================================================= */
+
+.map-building {
+    fill: rgba(173, 137, 82, 0.42);
+    stroke: rgba(55, 32, 15, 0.78);
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+
+    filter: url(#ink-wobble);
+
+    transition:
+        fill .3s ease,
+        opacity .3s ease;
+}
+
+.map-building.main {
+    fill: rgba(139, 91, 48, 0.50);
+    stroke-width: 3;
+}
+
+
+/* Slightly faded map labels */
+
+.map-label {
+    fill: rgba(53, 31, 15, 0.82);
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-style: italic;
+
+    letter-spacing: .3px;
+
+    text-shadow:
+        0 1px rgba(239, 211, 158, .35);
+}
+
+
+/* Make small labels feel handwritten */
+
+.map-label.small {
+    font-size: 11px;
+}
+
+.map-label.large {
+    font-size: 18px;
+}
